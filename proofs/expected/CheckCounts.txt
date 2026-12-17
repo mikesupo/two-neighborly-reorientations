@@ -1,0 +1,6 @@
+Rank 11, n=15, exact count 14668 base 12952 excess 1716 rejecting incidences 575120
+Direct signed-circuit checks 1 <= r < n <= 15 105 including all six table cases
+Full triangle to n = 80 pairs 2850 positive excess 1444 strict recurrence 1481 equality 1369
+Full triangle to n = 200 pairs 19110 positive excess 9604 strict recurrence 9701 equality 9409
+Full triangle to n = 300 pairs 43660 positive excess 21904 strict recurrence 22051 equality 21609
+PASS

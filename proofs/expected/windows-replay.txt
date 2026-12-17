@@ -1,0 +1,24 @@
+CheckCounts: output matches
+check_circuits: output matches
+final_checks: output matches
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+PaperII: exit 0, 0 reports
+BlockingSets: exit 0, 2 reports
+QuillCircle: exit 0, 9 reports
+QuillCost: exit 0, 9 reports
+QuillTwo: exit 0, 10 reports
+QuillGaps: exit 0, 8 reports
+QuillMarks: exit 0, 10 reports
+QuillCount: exit 0, 12 reports
+QuillUpper: exit 0, 14 reports
+QuillLow: exit 0, 17 reports
+QuillMid: exit 0, 18 reports
+QuillTotal: exit 0, 12 reports
+QuillBall: exit 0, 17 reports
+QuillBallCount: exit 0, 10 reports
+QuillSubseq: exit 0, 14 reports
+QuillPositions: exit 0, 22 reports
+QuillCircuits: exit 0, 33 reports
+QuillPaper: exit 0, 6 reports
+18 modules compiled. All 223 reports match.
+PASS

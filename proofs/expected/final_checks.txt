@@ -1,0 +1,29 @@
+A  Theorem 1 as printed = Lean 13 form in all 43,660 pairs 5 <= r < n <= 300;
+   = 2U exactly when n >= 2r-3; t <= u when n <= 2r-4; = direct circuit count for
+   all 21 pairs 5 <= r < n <= 11 (both circuits tested); direct F(n,4) = 0, 5 <= n <= 11
+B  Corollary 4: D from (4) = the displayed closed form in all 43,660 pairs; D > 0 iff
+   n <= 2r-3, else D = 0; D from direct counts = closed form, 5 <= r < n <= 11;
+   d = 1: F(r+1,r) = 2^n - 2(1+n+C(n,2)) and D = 2(r+1), 5 <= r < 300 (direct to n = 11);
+   rank 5: F = 20, 2, 2, ... and D = 12, 18, 0, 0, ... for n = 6..300
+C  Proof steps: P U = 0 and the five displayed P-identities hold, with the final Pascal step,
+   in all 22,752 interior cases 6 <= r < 150, 2 <= d < 160. The sentence 'for a <= 1 both
+   sides of each identity vanish' holds in every interior case; outside the interior it
+   fails in 1 case(s) (r = 5, d = 2: both sides equal 1), where it is not used.
+   Positivity for d <= r-3 and vanishing for d >= r-2 hold for 5 <= r < 150, 1 <= d < 160
+D  For 5 <= r < n <= 10: deleting the last element leaves exactly the alternating circuits of
+   rank r on n-1 elements; the circuits through it, restricted, are exactly those of rank r-1
+E  Table rows: F and F - 2U as printed; the six Figure 6 rows sum (levels >= 2) to F;
+   rank 11 on 15: t, b, u = 5, 7, 8; U = 6,476, L = 3, M = 8 + 7 + 840; 14,668 of 32,768;
+   seven labels, reverse 4 and 5: consecutive supports split 3-3; omitting 5 gives +-+++-, 4-2
+F  Section 3: (n/t)B(n-2t-1,t-1) = L and the three-term sum (3) = M in all 43,660 pairs;
+   by brute force on a labelled circle, 6 <= n <= 14 (45 pairs): t-mark sets with all
+   stretches >= 3 number L, and (t+2)-mark sets with at most one disjoint neighbouring pair number M
+   control fails as it must: (n) in place of (n-1) in Corollary 4
+   control fails as it must: term -B(r-5,d-1) dropped
+   control fails as it must: threshold n <= 2r-4 for strictness
+   control fails as it must: every subtraction truncated at zero in Corollary 4
+   control fails as it must: F(r,r) = 0 instead of 2^r
+   control fails as it must: U summed to r-4
+   control fails as it must: only the circuit starting with + tested, positives only
+   (truncated subtraction differs in 296 of 43,660 pairs)
+PASS
