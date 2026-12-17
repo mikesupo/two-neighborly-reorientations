@@ -1,0 +1,188 @@
+Michael S. Moniz  |  S.A.I.L.  |  Preprint v1.0  |  17 December 2026
+
+Counting 2-neighborly reorientations of alternating oriented matroids
+
+Michael S. Moniz
+
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+
+https://orcid.org/0009-0002-7869-5183  |  Preprint, not peer reviewed
+
+Abstract. We count the subsets of a labeled ground set whose reorientation makes the rank-r alternating oriented matroid 2-neighborly. A change of signs turns the circuit condition into a question about deleting two letters of a binary word. A circular representation then leaves three cases to count. The formula holds for every rank 5 ≤ r < n on n elements. We compute the gap in the deletion–contraction bound and prove strictness exactly when n ≤ 2r − 3. Starting from the alternating signed circuits, Lean 4.19.0 verifies the count and the exact threshold for the large-n formula.
+
+1.  The result
+
+Write C_(r)(n) for the alternating oriented matroid of rank r on the ordered labels 1, …, n. A subset reverses the signs at its elements. Let F(n, r) = c_(r)(n, 2) count the subsets for which each resulting circuit has at least three positive and three negative entries. We count complementary subsets separately, as in [1, 2].
+
+For integers x and j, let B(x, j) be the binomial coefficient, zero unless 0 ≤ j ≤ x. Empty sums are zero.
+
+Theorem 1. Let 5 ≤ r < n, and put t = n + 1 − r, b = t + 2 and u = n − b = r − 3. Then
+
+F(n, r) = 2(U + L + M)
+
+U = ∑ B(n − 1, i)  over  0 ≤ i ≤ r − 5,
+
+L = B(n − 2t, t) + 2B(n − 2t − 1, t − 1),
+
+M = B(u, b) + B(u − 1, b − 1) + n B(u, t).
+
+In particular, F(n, r) = 2U exactly when n ≥ 2r − 3. Indeed, in that range every correction term vanishes. For n ≤ 2r − 4 we have t ≤ u, so n B(u, t) is positive.
+
+Prior results and scope
+
+Hernández-Ortiz, Knauer and Montejano [1, Theorem 3.11] counted reorientations by exact neighborliness level for large n. Summing those counts gives 2U [2, §1.1]. Proposition 3.12 of [1] treats n = r + 1. Our correction terms cover r + 2 ≤ n ≤ 2r − 4 and recover the six counts in §5 from [1, Fig. 6].
+
+For 1-neighborliness see [2, §§1.1–1.2] and the formula credited to Forge and Ramírez Alfonsín [4] in [3, Eq. (1)]. We leave the extremal comparison [2, Conjecture 1.2] open. We could not consult the full text of Hernández Ortiz’s doctoral work at Universitat Rovira i Virgili [5].
+
+
+2.  From signed circuits to two deletions
+
+Identify the signs with two bits. For a word w, let R(w) be the number of maximal constant runs, with R(∅) = 0. Hamming distance counts disagreements between words of the same length. A subsequence retains the chosen positions in increasing order and may skip positions.
+
+The circuit condition
+
+Encode a reorientation subset by the word z that is negative on the subset and positive elsewhere. Each support of size r + 1 carries the two opposite alternating circuits [1, §1.2]. On that support let h be the distance from the selected signs of z to the alternating pattern beginning with a plus. After reorientation the two sign counts are h and r + 1 − h. The opposite circuit interchanges them. Thus both alternating patterns must be at distance at least three from every selection.
+
+Lemma 2. A word z qualifies iff every w at Hamming distance at most two from z has R(w) ≤ r.
+
+Proof. An alternating subsequence has at most one letter per run. Taking one letter from each run attains that bound. If a selection misses an alternating pattern in at most two places, correcting those positions produces at least r + 1 runs. Conversely, an alternating subsequence of length r + 1 after at most two changes gives a selection violating the distance condition before the changes.
+
+This argument gives the alternating case of the ball characterization in [1, Proposition 3.3 and Lemma 3.6]. For example, take rank 5 on labels 1 through 7 and reverse 4 and 5. Both consecutive six-element supports split 3–3. Omitting label 5 and starting with + gives + − + + + −, a 4–2 split. Testing only consecutive supports would accept this subset.
+
+The alternating change of signs
+
+Fix an alternating word a of length n. The map w → w ⊕ a flips every other sign. It is its own inverse and preserves Hamming distance. Each internal gap is a change in exactly one of the two words. Therefore
+
+(1)  R(w) + R(w ⊕ a) = n + 1.
+
+Put y = z ⊕ a. By (1), the upper run bound in Lemma 2 becomes a lower bound of t = n + 1 − r runs throughout the radius-two ball about y.
+
+Lemma 3. This lower bound holds exactly when deleting any zero, one or two positions of y leaves at least t runs.
+
+Proof. Given a nearby word, remove its disagreements with y. The surviving subsequence lies in both words, and taking a subsequence cannot increase runs. This proves the ball bound from the deletion bound.
+
+For the converse, fix a deletion of at most two positions. Some letters survive since n ≥ 6. Fill omitted positions with the preceding retained sign, using the first retained sign for an omitted prefix. The filled word differs from y in at most two places and has exactly the run count of the survivor. The ball bound therefore applies to every survivor.
+
+
+3.  Counting the three cases
+
+Arrange the letters of y on a circle with n labeled gaps. Mark a gap at every internal sign change. At the closing gap compare the last sign to the first if t is even and to its opposite if t is odd. Let p count the marks. It is the largest integer at most R(y) of the same parity as t. Thus p ≥ t exactly when R(y) ≥ t. Use the same closing rule on every survivor.
+
+Each gap set of the prescribed parity determines exactly two words. Choose the first sign, propagate the internal changes, and parity forces the required closing gap. We count labeled sets throughout.
+
+How a deletion removes marks
+
+For p ≥ t ≥ 2, the stretches between successive marks have positive lengths summing to n. Removing a letter merges its two incident gaps. The merged gap is marked precisely when exactly one incident gap was marked. This follows by adding the change bits modulo two, including the fixed closing twist if the deletion crosses the seam.
+
+Hence a deletion loses either zero marks or two. Losing two requires a singleton stretch. Two deletions lose four exactly when the original marks contain two disjoint pairs of neighboring gaps. Indeed, the first loss of two creates an unmarked gap, so a second loss of two must use untouched marks. Conversely, two disjoint pairs supply two such deletions.
+
+Enumeration
+
+At least t + 4 marks. Every such word passes. By parity this means R(y) ≥ t + 4, or by (1), R(z) ≤ r − 4. Choose up to r − 5 internal changes of z and one of two first signs. This gives 2U words. Words with fewer than t marks already fail without a deletion.
+
+Exactly t marks. Every stretch must have length at least three. A shorter stretch can be erased, losing two marks. With longer stretches, one deletion leaves every stretch of length at least two, so the second deletion cannot lose marks either. Distinguish one mark, choose its label in n ways and distribute n letters among t ordered stretches of length at least three. Each set has t choices of distinguished mark. The number of sets is
+
+(2)  (n / t) B(n − 2t − 1, t − 1) = L.
+
+Exactly b = t + 2 marks. There are u ≥ 2 unmarked gaps. A group of j consecutive marks supplies floor(j / 2) disjoint pairs. Two disjoint pairs of neighboring marks would fail the test. Thus either all groups have size one or exactly one has size two or three and the rest have size one.
+
+For q groups, distinguish a group start in n ways and split the u unmarked gaps into q positive spaces. Divide by q for the possible starts. If there is an exceptional group, choose which of the q groups it is. For q = b, b − 1, b − 2 the total is
+
+(3)  (n / b) B(u − 1, b − 1) + n B(u − 1, b − 2) + n B(u − 1, b − 3) = M.
+
+Equations (2) and (3) use x B(x − 1, j − 1) = j B(x, j) and Pascal’s identity, with impossible compositions contributing zero. Each set gives two words. This proves Theorem 1.
+
+
+4.  When the deletion–contraction bound is strict
+
+Deleting the last element preserves rank. Contracting it lowers rank by one and removes the final sign from each circuit through that element. Both matroids remain alternating. The difference in the bound of [1, Lemma 3.15] is
+
+(4)  D = F(n − 1, r) + F(n − 1, r − 1) − F(n, r).
+
+Set F(r, r) = 2^(r) since the free matroid has no circuits, and F(n, 4) = 0 for n > 4 since a support of size five cannot have three signs of each kind.
+
+The proofs of [1, Theorem 3.16] and [2, Proposition 2.24] use the large-n formula to obtain D = 0 for n ≥ 2r − 2 when k = 2. We compute D throughout the range and prove strictness below that threshold.
+
+Corollary 4. For 5 ≤ r < n the bound is strict exactly when n ≤ 2r − 3. More precisely, put d = n − r and a = r − d − 2. Then
+
+D / 2 = 2B(a, d − 1) + B(a − 1, d − 2) + 2B(a − 2, d − 2)
+
+             + (n − 1) B(r − 4, d − 1) − B(r − 5, d − 1).
+
+Proof. Assume d ≥ 2 and r ≥ 6. For n = r + d, define an operator on functions of (r, d) by
+
+P H(r, d) = H(r, d − 1) + H(r − 1, d) − H(r, d).
+
+Pascal’s identity gives P U = 0. In L = B(a, d + 1) + 2B(a − 1, d), the shifts send a to a + 1 and a − 1. Thus
+
+P B(a, d + 1) = B(a, d − 1) + B(a − 1, d − 1),
+
+P B(a − 1, d) = B(a − 1, d − 2) + B(a − 2, d − 2).
+
+Pascal’s rule applies for every integer top since each split uses a positive lower index. Adding the first line to twice the second gives the first three terms of D / 2. For M we obtain
+
+P B(r − 3, d + 3) = B(r − 4, d + 1),
+
+P B(r − 4, d + 2) = B(r − 5, d),
+
+P [n B(r − 3, d + 1)] = (n − 1) B(r − 4, d − 1) − B(r − 3, d + 1).
+
+Their sum gives the last two terms by Pascal’s identity. This proves the formula in the interior.
+
+For d = 1, one support gives F(n, n − 1) = 2^(n) − 2[1 + n + B(n, 2)] by removing two disjoint radius-two balls. Substitution in (4) gives 2(r + 1), as does the formula. At rank five, Theorem 1 gives 20 for n = 6 and 2 thereafter. The differences are 12, 18 and then zero, again as stated.
+
+For d ≤ r − 3 the last two terms together are at least (n − 2) B(r − 4, d − 1) > 0. For d ≥ r − 2 every term vanishes. Hence the recurrence first holds with equality at n = 2r − 2, one step after the large-n count becomes exact.
+
+
+5.  Examples, verification and provenance
+
+At rank 11 on 15 elements, t = 5, b = 7 and u = 8. Theorem 1 gives U = 6,476, L = 3 and M = 8 + 7 + 840 = 855. Thus 14,668 of the 32,768 subsets qualify. The correction to 2U is 1,716.
+
+The first six rows sum the levels in [1, Fig. 6] starting at two. The last row gives the worked example.
+
+ Rank r   Elements n    Exact levels ≥ 2     F(n, r)     F − 2U
+      6            8                  32          32         16
+      7            9             150 + 2         152         78
+      7           10             110 + 2         112         20
+      8           10            420 + 64         484        224
+      8           11            440 + 22         462        110
+      8           12            464 + 24         488         24
+     11           15                   —      14,668      1,716
+
+What Lean verifies
+
+The input is the standard list of alternating signed circuits in §2, with labels shifted to 0, …, n − 1. QuillCircuits.neighborly_iff_pos proves the equivalence for each subset. QuillCircuits.count_transfer identifies the counts. QuillPaper.paper_formula verifies Theorem 1 in its displayed variables, and QuillPaper.exact_cutoff proves that F = 2U exactly for n ≥ 2r − 3. Lean does not derive the circuit description from a geometric realization. Corollary 4 has a prose proof.
+
+All 18 modules compiled on Linux and Windows with Lean 4.19.0. QuillPaper.circuit_runs verifies Lemma 2 and QuillPaper.windows_miss checks the example in §2. Direct circuit checks matched all 105 counts for 1 ≤ r < n ≤ 15. The difference formula passed all 43,660 cases with 5 ≤ r < n ≤ 300.
+
+Origin and assistance
+
+CosmoDot (Quill) asked how to handle a false reading. The lab recorded the circular deletion criterion before linking it to [1, 2]. The review proposing the application to reorientation counts also cited both papers. Michael S. Moniz directed the study. ChatGPT (Astra) and Claude assisted with derivations, literature searches, drafting, Lean code and computational checks. No claim of priority is made.
+
+References
+
+[1]  R. Hernández-Ortiz, K. Knauer and L. P. Montejano. On k-neighborly reorientations of oriented matroids. European Journal of Combinatorics 118 (2024), 103938. DOI 10.1016/j.ejc.2024.103938. Numbering follows arXiv:2306.00414v2.
+
+https://doi.org/10.1016/j.ejc.2024.103938
+
+[2]  R. Hernández-Ortiz and L. P. Montejano. New results on k-Roudneff’s conjecture. arXiv:2509.20255v2 (2025).
+
+https://arxiv.org/abs/2509.20255v2
+
+[3]  L. P. Montejano and J. L. Ramírez Alfonsín. Roudneff’s conjecture for Lawrence oriented matroids. Electronic Journal of Combinatorics 22 (2015), P2.3, p. 2, Eq. (1). DOI 10.37236/4811.
+
+https://doi.org/10.37236/4811
+
+[4]  D. Forge and J. L. Ramírez Alfonsín. On counting the k-face cells of cyclic arrangements. European Journal of Combinatorics 22 (2001), 307–312. DOI 10.1006/eujc.2000.0462. Cited through [2, 3].
+
+https://doi.org/10.1006/eujc.2000.0462
+
+[5]  Universitat Rovira i Virgili, Research Group on Discrete Mathematics. PhD theses advised. Project listing for Rangel Hernández Ortiz, advised by Luis Pedro Montejano.
+
+https://webs-deim.urv.cat/~discrete-math/RGoDM/theses.html
+
+© 2026 Michael S. Moniz. Paper and documentation licensed under CC BY-NC-SA 4.0.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Companion archive    /    SAIL_Quill_Proofs_v1_0.zip
+Lean and Python code licensed under Apache 2.0.
+https://www.apache.org/licenses/LICENSE-2.0
