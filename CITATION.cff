@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint. No external peer review."
+type: software
+title: "Counting 2-neighborly reorientations of alternating oriented matroids — Proofs and checks"
+authors:
+  - family-names: Moniz
+    given-names: Michael S.
+    orcid: "https://orcid.org/0009-0002-7869-5183"
+    affiliation: "Solo Artificial Intelligence Laboratory (S.A.I.L.)"
+version: "1.0"
+license: Apache-2.0
+repository-code: "https://github.com/mikesupo/two-neighborly-reorientations"
+preferred-citation:
+  type: generic
+  title: "Counting 2-neighborly reorientations of alternating oriented matroids"
+  authors:
+    - family-names: Moniz
+      given-names: Michael S.
+      orcid: "https://orcid.org/0009-0002-7869-5183"
+  version: "1.0"
+  year: 2026
+  notes: "Preprint. Not peer reviewed."
+  doi: "10.5281/zenodo.25316193"
+  url: "https://doi.org/10.5281/zenodo.25316193"

@@ -1,0 +1,28 @@
+Counting 2-neighborly reorientations of alternating oriented matroids
+Version 1.0  |  17 December 2026
+Copyright 2026 Michael S. Moniz
+Solo Artificial Intelligence Laboratory (S.A.I.L.)
+https://orcid.org/0009-0002-7869-5183
+
+The Lean and Python source code and build configuration are licensed
+under the Apache License, Version 2.0. See LICENSE.
+The paper, documentation and other non-code research material are
+licensed under Creative Commons Attribution-NonCommercial-ShareAlike
+4.0 International (CC BY-NC-SA 4.0).
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Michael S. Moniz directed the study. CosmoDot (Quill) posed the initial
+question about a false reading. ChatGPT (Astra) and Claude assisted with
+derivations, literature review, drafting, Lean proofs and computational
+checks. ChatGPT assisted with PaperII.lean, QuillPaper.lean, CheckCounts.py
+and the replay driver. Claude assisted with the other sixteen Lean files
+and the two additional Python checks. PaperII.lean supplies general
+lemmas on binary words and erasures. All required local modules are here.
+
+For the public edition, introductory comments describing the internal
+review process have been replaced with mathematical summaries. The Lean
+files match the reviewed source from the first import onward. Only module
+docstrings changed in the independent Python checks. The replay driver
+is specific to this release.
+
+Preprint. No external peer review or claim of priority.
